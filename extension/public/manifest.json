@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "HintHero",
+  "version": "1.0",
+  "description": "Progressive hints for LeetCode problems.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://leetcode.com/*"],
+  "action": {
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/*"],
+      "js": ["contentScript.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

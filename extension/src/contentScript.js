@@ -54,6 +54,5 @@ function setupSPADetection() {
   observer.observe(document.body, { childList: true, subtree: true });
 }
 
-// Init
 checkAndSendTitle();
 setupSPADetection();

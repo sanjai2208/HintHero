@@ -26,7 +26,6 @@ const App = () => {
   const [apiKey, setApiKey] = useState("");
   const [hasKey, setHasKey] = useState(false);
 
-  // Load API key and current problem title on mount
   useEffect(() => {
     chrome.storage.local.get(["apiKey", "currentProblemTitle"], async (result) => {
       if (result.apiKey) {
@@ -39,7 +38,7 @@ const App = () => {
       }
     });
 
-    // Listen for updated problem title from content script
+
     chrome.runtime.onMessage.addListener((message) => {
       if (message.type === "PROBLEM_TITLE") {
         const title = message.title;
@@ -63,7 +62,7 @@ const App = () => {
         body: JSON.stringify({
           problemTitle: title,
           level: level,
-          apiKey: key, // ✅ Make sure this is included
+          apiKey: key, 
         }),
       });
 
